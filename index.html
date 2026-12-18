@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建築・設備の会社のAI導入支援｜株式会社STC</title>
+<meta name="description" content="愛知県刈谷市の設備工事会社STCが、安全書類・工事写真・FAXの注文書など、現場の書類仕事にAIを使い始めるお手伝いをします。初回30分の相談は無料です。">
+<link rel="icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="現場の書類を、軽くしたいだけ。｜建築・設備の会社のAI導入支援 STC">
+<meta property="og:description" content="安全書類・工事写真・FAXの注文書。いちばん手間のかかる書類から、AIで軽くします。初回30分の相談は無料です。">
+<meta property="og:image" content="https://stcprdept2509-cpu.github.io/stc-ai-lp/img/ogp.jpg">
+<meta property="og:url" content="https://stcprdept2509-cpu.github.io/stc-ai-lp/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1d3a5c; --blue:#1c5779; --ink:#1d2f45; --sub:#4d5f72;
+    --orange:#e0663d; --orange-d:#c9542d; --gold:#c9a24a;
+    --sky:#e9f2f9; --sky2:#dbe9f5; --line:#cfdfec; --white:#fff;
+    --round:"M PLUS Rounded 1c","Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--round);font-weight:500;color:var(--ink);background:#fff;line-height:1.8;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+  .ib{display:inline-block}
+
+  /* ヘッダー */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+  .head{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand img{width:46px;height:46px}
+  .brand b{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:.03em}
+  .nav{display:flex;align-items:center;gap:26px;font-size:14.5px;font-weight:700}
+  .nav a.txt{text-decoration:none;color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;font-family:var(--round);font-weight:800;text-decoration:none;cursor:pointer;transition:transform .12s,background .15s;color:#fff}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.sm{height:42px;padding:0 20px;font-size:14px}
+  .btn.navy{background:var(--navy)}
+  .btn.orange{background:var(--orange);box-shadow:0 4px 0 var(--orange-d)}
+  .btn.line{background:#06c755;box-shadow:0 4px 0 #04a546}
+
+  /* 最初の画面 */
+  .hero{background:var(--sky);position:relative;overflow:hidden}
+  .hero .grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:560px;padding-top:40px;padding-bottom:40px}
+  .eyebrow{display:inline-block;font-size:14.5px;font-weight:800;color:var(--navy);border-bottom:2px solid var(--navy);margin-bottom:26px}
+  .pre{font-weight:800;font-size:24px;color:var(--navy);margin:0 0 4px}
+  h1{font-weight:800;font-size:56px;line-height:1.38;margin:0 0 24px;letter-spacing:.02em}
+  h1 em{font-style:normal;color:var(--orange)}
+  .ribbon{position:relative;display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:15.5px;padding:9px 30px;margin-bottom:30px;clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%)}
+  .badges{display:flex;gap:22px;flex-wrap:wrap}
+  .badge{position:relative;width:170px;height:96px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:15px;line-height:1.45;color:var(--navy)}
+  .badge svg{position:absolute;inset:0;width:100%;height:100%}
+  .badge span{position:relative}
+  .visual{position:relative;height:500px}
+  .visual .pic{position:absolute;right:-20px;bottom:0;width:440px}
+  .roster{position:absolute;left:10px;top:30px;width:250px;background:#fff;border:2.5px solid var(--navy);border-radius:18px;padding:14px 16px 10px;box-shadow:5px 6px 0 rgba(29,58,92,.15)}
+  .roster h4{margin:0 0 8px;text-align:center;font-size:14.5px;font-weight:800}
+  .roster .r{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #e9eff4;font-size:14px;font-weight:700}
+  .roster .av{width:26px;height:26px;border-radius:50%;border:2px solid var(--navy);background:#ffd98a;position:relative;overflow:hidden;flex:none}
+  .roster .av::after{content:"";position:absolute;left:5px;right:5px;bottom:-6px;height:12px;border-radius:50%;background:var(--navy)}
+  .roster .r:nth-child(3) .av{background:#bfe0f5}.roster .r:nth-child(4) .av{background:#f7c7b4}.roster .r:nth-child(5) .av{background:#d6e8c7}
+  .roster .id{margin-left:auto;width:26px;height:18px;border:2px solid #3f8c5a;border-radius:3px;background:#eaf6ee;position:relative}
+  .roster .id::before{content:"";position:absolute;left:3px;top:3px;width:7px;height:8px;border-radius:2px;background:#3f8c5a}
+  .roster .note{font-size:10.5px;color:var(--sub);text-align:right;font-weight:500}
+  .spark{position:absolute;color:var(--gold)}
+
+  /* 見出し */
+  section{padding:88px 0}
+  .en{display:block;text-align:center;font-family:"Arial Rounded MT Bold",var(--round);font-weight:800;font-size:22px;letter-spacing:.08em;color:#fff;-webkit-text-stroke:1.6px var(--navy);margin-bottom:6px}
+  .h2{font-weight:800;font-size:33px;text-align:center;margin:0 0 14px;line-height:1.5}
+  .lead{text-align:center;color:var(--sub);margin:0 0 46px;font-size:15.5px}
+
+  /* お悩み */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .card{display:block;text-decoration:none;border:2.5px solid var(--navy);border-radius:18px;background:#fff;padding:22px 26px 20px;position:relative;box-shadow:4px 5px 0 rgba(29,58,92,.1);transition:transform .12s}
+  .card:hover{transform:translateY(-2px)}
+  .card .num{position:absolute;left:22px;top:16px;font-weight:800;color:var(--orange);font-size:24px}
+  .card img{height:200px;width:100%;object-fit:contain;margin-bottom:10px}
+  .card h3{margin:0;text-align:center;font-weight:800;font-size:20.5px}
+  .card .more{display:block;text-align:center;font-size:13px;color:var(--blue);margin-top:6px;font-weight:700}
+
+  /* できること */
+  .sol{background:var(--sky)}
+  .item{background:#fff;border:2.5px solid var(--navy);border-radius:22px;padding:30px 34px;display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center;margin-bottom:26px;scroll-margin-top:96px}
+  .item .ill{background:var(--sky);border-radius:16px;padding:12px}
+  .item .ill img{height:150px;width:100%;object-fit:contain}
+  .item .tt{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
+  .item .tt span{font-weight:800;color:var(--orange);font-size:22px}
+  .item .tt h3{margin:0;font-size:22px;font-weight:800;line-height:1.5}
+  .ba{display:grid;grid-template-columns:1fr 34px 1fr;gap:8px;align-items:stretch}
+  .ba .box{border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.75}
+  .ba .now{background:#f2f4f6}
+  .ba .new{background:#fff4ee;border:2px solid #f3c2ad}
+  .ba .box b{display:block;font-size:13px;margin-bottom:4px}
+  .ba .now b{color:var(--sub)}
+  .ba .new b{color:var(--orange-d)}
+  .ba .arrow{display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:26px;font-weight:800}
+  .item .ex{margin:14px 0 0;font-size:13.5px;color:var(--sub)}
+  .stc-line{text-align:center;margin:40px auto 0;max-width:760px;font-size:15px;color:var(--ink);background:#fff;border-radius:16px;padding:18px 24px;border:2px dashed var(--line)}
+
+  /* 診断 */
+  .panel{max-width:780px;margin:0 auto;background:#fff;border:2.5px solid var(--navy);border-radius:22px;padding:36px 42px;box-shadow:4px 5px 0 rgba(29,58,92,.1)}
+  .q{margin-bottom:28px}
+  .q .qt{font-weight:800;font-size:16.5px;margin-bottom:10px;padding-left:2.6em;text-indent:-2.6em}
+  .q .qt span{display:inline-block;width:2.6em;text-indent:0;color:var(--orange)}
+  .q .qt small{font-weight:500;color:var(--sub);font-size:13px}
+  .opts{display:flex;flex-wrap:wrap;gap:9px}
+  .opts label{position:relative}
+  .opts input{position:absolute;opacity:0;pointer-events:none}
+  .opts label span{display:inline-block;border:2px solid #b8cadb;border-radius:999px;padding:6px 17px;font-size:14.5px;font-weight:700;cursor:pointer;background:#fff;transition:all .12s}
+  .opts input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff}
+  .opts input:focus-visible + span{outline:3px solid #f4b79f;outline-offset:2px}
+  .center{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .panel .center .btn{height:58px;padding:0 44px;font-size:17.5px}
+  .err{color:var(--orange-d);text-align:center;font-size:14px;min-height:1.5em;margin:10px 0 0}
+  .result{display:none;margin-top:26px;border-top:2.5px dashed var(--line);padding-top:26px}
+  .result.show{display:block}
+  .result .big{text-align:center;font-weight:800;font-size:17px;margin:0}
+  .result .hours{display:block;font-size:50px;color:var(--orange);line-height:1.3;margin:2px 0}
+  .result .hours small{font-size:21px;color:var(--ink)}
+  .result .first{background:var(--sky);border-radius:14px;padding:16px 20px;margin:18px 0 0;font-size:15px}
+  .result .first b{color:var(--navy)}
+  .result .memo{font-size:12.5px;color:var(--sub);margin:12px 0 20px}
+  .result .mail{display:block;text-align:center;font-size:13.5px;margin-top:14px;color:var(--blue)}
+
+  /* LINE相談 */
+  .cta{background:var(--sky2);padding:64px 0;position:relative;overflow:hidden;text-align:center}
+  .cta .catch{font-weight:800;font-size:19px;margin:0 0 18px}
+  .cta .row{display:flex;justify-content:center;align-items:center;gap:30px;flex-wrap:wrap}
+  .cta .btn.line{height:70px;padding:0 60px;font-size:21px}
+  .cta .qr{background:#fff;border-radius:14px;padding:10px;border:2px solid var(--navy);display:flex;gap:12px;align-items:center;text-align:left;font-size:13px;font-weight:700}
+  .cta .qr img{width:96px;height:96px}
+  .cta .sub{margin:22px 0 0;font-size:14px;color:var(--sub)}
+  .cta .sub a{color:var(--navy);font-weight:800}
+
+  footer{background:var(--navy);color:#dbe5ee;font-size:13px}
+  footer .wrap{padding-top:30px;padding-bottom:30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer .co{display:flex;gap:12px;align-items:center}
+  footer .co img{width:50px;height:50px;background:#fff;border-radius:50%;padding:3px}
+  footer .co b{font-size:22px;color:#fff}
+  footer nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+  footer nav a{text-decoration:none}
+  footer p{margin:6px 0 0;text-align:right;line-height:1.6}
+
+  @media (max-width:880px){
+    .nav a.txt{display:none}
+    .hero .grid{grid-template-columns:1fr;min-height:0}
+    h1{font-size:38px}
+    .pre{font-size:19px}
+    .ribbon{font-size:12px;padding:8px 18px;letter-spacing:-.02em}
+    .badge{width:150px;height:86px;font-size:13.5px}
+    .visual{height:380px;margin-top:20px}
+    .visual .pic{width:330px;right:-10px}
+    .roster{width:200px;top:10px;left:0;padding:10px 12px 8px}
+    .roster .r{font-size:12.5px;padding:5px 0}
+    .cards{grid-template-columns:1fr}
+    .item{grid-template-columns:1fr;padding:22px 20px;gap:14px}
+    .item .ill img{height:130px}
+    .ba{grid-template-columns:1fr}
+    .ba .arrow{transform:rotate(90deg);height:26px}
+    .panel{padding:26px 20px}
+    .h2{font-size:25px}
+    section{padding:64px 0}
+    .cta .btn.line{padding:0 40px;font-size:18px}
+    .cta .qr{display:none}
+    footer p{text-align:left}
+    footer nav{justify-content:flex-start}
+  }
+  @media (max-width:520px){
+    .nav .btn.navy{display:none}
+    .wrap{padding:0 18px}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="laurel" viewBox="0 0 170 96">
+    <g fill="#c9a24a">
+      <g id="lv">
+        <path d="M30 86 C18 70 14 50 20 28" stroke="#c9a24a" stroke-width="2.2" fill="none"/>
+        <ellipse cx="14" cy="34" rx="4" ry="9" transform="rotate(-20 14 34)"/>
+        <ellipse cx="12" cy="50" rx="4" ry="9" transform="rotate(-40 12 50)"/>
+        <ellipse cx="15" cy="66" rx="4" ry="9" transform="rotate(-60 15 66)"/>
+        <ellipse cx="24" cy="79" rx="4" ry="9" transform="rotate(-75 24 79)"/>
+        <ellipse cx="27" cy="38" rx="3.5" ry="8" transform="rotate(25 27 38)"/>
+        <ellipse cx="25" cy="55" rx="3.5" ry="8" transform="rotate(10 25 55)"/>
+        <ellipse cx="29" cy="70" rx="3.5" ry="8" transform="rotate(-10 29 70)"/>
+      </g>
+      <use href="#lv" transform="translate(170 0) scale(-1 1)"/>
+    </g>
+  </symbol>
+  <symbol id="sp" viewBox="0 0 20 20"><path d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0Z" fill="currentColor"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#top"><img src="img/stc-logo.png" alt=""><b>STC</b></a>
+    <nav class="nav">
+      <a class="txt" href="#problems">お悩み</a>
+      <a class="txt" href="#solution">できること</a>
+      <a class="txt" href="#check">かんたん診断</a>
+      <a class="btn sm navy" href="#check">かんたん診断</a>
+      <a class="btn sm orange" href="#contact">無料相談</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap grid">
+      <div>
+        <div class="eyebrow">建築・設備の会社のAI導入支援</div>
+        <p class="pre">AIを覚えたい、わけじゃない。</p>
+        <h1>現場の書類を、<br><em>軽く</em>したいだけ。</h1>
+        <div class="ribbon">だから、いちばん手間のかかる書類から始めます。</div>
+        <div class="badges">
+          <div class="badge"><svg><use href="#laurel"/></svg><span>建築業界特化の<br>支援実績</span></div>
+          <div class="badge"><svg><use href="#laurel"/></svg><span>初回30分<br>無料相談</span></div>
+        </div>
+      </div>
+      <div class="visual">
+        <img class="pic" src="img/c_hero.png" alt="ヘルメットのキャラクターが工事写真の写真帳を指さしているイラスト">
+        <div class="roster" aria-label="作業員名簿と資格証の画面の見本">
+          <h4>作業員名簿と資格証</h4>
+          <div class="r"><i class="av"></i>佐藤 太郎<i class="id"></i></div>
+          <div class="r"><i class="av"></i>鈴木 一郎<i class="id"></i></div>
+          <div class="r"><i class="av"></i>高橋 次郎<i class="id"></i></div>
+          <div class="r"><i class="av"></i>田中 三郎<i class="id"></i></div>
+          <div class="note">画面は見本です</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="problems">
+    <div class="wrap">
+      <span class="en">PROBLEM</span>
+      <h2 class="h2"><span class="ib">こんなお悩み、</span><span class="ib">ありませんか？</span></h2>
+      <p class="lead">気になるお悩みを押すと、STCと進めた時の変わり方が見られます。</p>
+      <div class="cards">
+        <a class="card" href="#sol-1"><span class="num">01</span><img src="img/c1.png" alt=""><h3>安全書類の作成に追われる</h3><span class="more">どう変わる？ ▼</span></a>
+        <a class="card" href="#sol-2"><span class="num">02</span><img src="img/c2.png" alt=""><h3>写真の整理が夜までかかる</h3><span class="more">どう変わる？ ▼</span></a>
+        <a class="card" href="#sol-3"><span class="num">03</span><img src="img/c3.png" alt=""><h3>FAXの注文書を打ち直している</h3><span class="more">どう変わる？ ▼</span></a>
+        <a class="card" href="#sol-4"><span class="num">04</span><img src="img/c4.png" alt=""><h3>任せられる人がいない</h3><span class="more">どう変わる？ ▼</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="solution" class="sol">
+    <div class="wrap">
+      <span class="en">SOLUTION</span>
+      <h2 class="h2"><span class="ib">STCと進めると、</span><span class="ib">こう変わります。</span></h2>
+      <p class="lead">AIが作るのは下書きまで。中身を確かめて直すのは、御社の担当の方です。</p>
+
+      <div class="item" id="sol-1">
+        <div class="ill"><img src="img/c1.png" alt=""></div>
+        <div>
+          <div class="tt"><span>01</span><h3>安全書類は、協力会社からスマホで集める</h3></div>
+          <div class="ba">
+            <div class="box now"><b>いま</b>協力会社に電話で催促し、届いた作業員名簿と資格証の写しを、元請ごとの様式に書き写している。</div>
+            <div class="arrow">▶</div>
+            <div class="box new"><b>これから</b>協力会社の方がスマホから名簿と資格証を出します。事務所では、どの会社がまだかを一覧で見て、不備があれば差し戻すだけです。</div>
+          </div>
+          <p class="ex">STCが自社の工事で使っている仕組みを、御社の様式に合わせて用意します。</p>
+        </div>
+      </div>
+
+      <div class="item" id="sol-2">
+        <div class="ill"><img src="img/c2.png" alt=""></div>
+        <div>
+          <div class="tt"><span>02</span><h3>工事写真は、仕分けと写真帳の下書きをAIに</h3></div>
+          <div class="ba">
+            <div class="box now"><b>いま</b>現場から戻ってから、何百枚もの写真を工種や日付ごとにフォルダへ分け、写真帳に1枚ずつ貼っている。</div>
+            <div class="arrow">▶</div>
+            <div class="box new"><b>これから</b>AIが写真を工種と日付で仕分け、写真帳の下書きを作ります。監督さんは、並びと説明の文を見て直します。</div>
+          </div>
+          <p class="ex">たとえば配管工事なら「スリーブ」「配管」「保温」「試験」のように、御社がふだん使う分け方に合わせます。</p>
+        </div>
+      </div>
+
+      <div class="item" id="sol-3">
+        <div class="ill"><img src="img/c3.png" alt=""></div>
+        <div>
+          <div class="tt"><span>03</span><h3>FAXの注文書は、読み取りの下書きをAIに</h3></div>
+          <div class="ba">
+            <div class="box now"><b>いま</b>届いた注文書を横に置き、品名・数量・納期を1行ずつパソコンに打ち込んでいる。</div>
+            <div class="arrow">▶</div>
+            <div class="box new"><b>これから</b>AIが注文書を読み取り、表に書き出します。担当の方は、元の紙と見比べて読み違いがないかを確かめます。</div>
+          </div>
+          <p class="ex">取引先ごとに注文書の形が違っていても、よく届く形から順に合わせていきます。</p>
+        </div>
+      </div>
+
+      <div class="item" id="sol-4">
+        <div class="ill"><img src="img/c4.png" alt=""></div>
+        <div>
+          <div class="tt"><span>04</span><h3>任せられる人は、手順書と確認問題で育てる</h3></div>
+          <div class="ba">
+            <div class="box now"><b>いま</b>書類の作り方がベテランの頭の中にしかなく、若手に任せるとやり直しが増える。</div>
+            <div class="arrow">▶</div>
+            <div class="box new"><b>これから</b>ベテランに話してもらった内容から、AIが手順書と確認問題の下書きを作ります。若手はそれを見ながら同じ書類を作れます。</div>
+          </div>
+          <p class="ex">社内で回るようになるまで、STCが一緒に進めます。</p>
+        </div>
+      </div>
+
+      <p class="stc-line">STCは、愛知県刈谷市で給排水・機械配管の工事をしている会社です。<br>同じ工事会社として、現場の書類の重さを知ったうえでお手伝いします。</p>
+    </div>
+  </section>
+
+  <section id="check">
+    <div class="wrap">
+      <span class="en">CHECK</span>
+      <h2 class="h2"><span class="ib">どれくらい手間が</span><span class="ib">減りそうか、</span><br><span class="ib">かんたん診断</span></h2>
+      <p class="lead">4つ選ぶだけです。名前や連絡先の入力はいりません。</p>
+      <form class="panel" id="diagForm" novalidate>
+        <div class="q">
+          <div class="qt"><span>Q1</span>書類仕事をしている人は、社内に何人いますか</div>
+          <div class="opts">
+            <label><input type="radio" name="people" value="1"><span>1人</span></label>
+            <label><input type="radio" name="people" value="2.5"><span>2〜3人</span></label>
+            <label><input type="radio" name="people" value="4.5"><span>4〜5人</span></label>
+            <label><input type="radio" name="people" value="7"><span>6人以上</span></label>
+          </div>
+        </div>
+        <div class="q">
+          <div class="qt"><span>Q2</span>手間がかかっている書類はどれですか <small>（いくつでも）</small></div>
+          <div class="opts">
+            <label><input type="checkbox" name="task" value="safety"><span>安全書類</span></label>
+            <label><input type="checkbox" name="task" value="photo"><span>工事写真と写真帳</span></label>
+            <label><input type="checkbox" name="task" value="fax"><span>FAX・紙の注文書</span></label>
+            <label><input type="checkbox" name="task" value="daily"><span>日報</span></label>
+            <label><input type="checkbox" name="task" value="takeoff"><span>見積の数量拾い</span></label>
+            <label><input type="checkbox" name="task" value="cost"><span>工事ごとの原価の集計</span></label>
+            <label><input type="checkbox" name="task" value="manual"><span>若手への手順書</span></label>
+          </div>
+        </div>
+        <div class="q">
+          <div class="qt"><span>Q3</span>Q2の書類に、1人あたり週に何時間くらい使っていますか</div>
+          <div class="opts">
+            <label><input type="radio" name="hours" value="3"><span>5時間まで</span></label>
+            <label><input type="radio" name="hours" value="7.5"><span>5〜10時間</span></label>
+            <label><input type="radio" name="hours" value="15"><span>10〜20時間</span></label>
+            <label><input type="radio" name="hours" value="25"><span>20時間より多い</span></label>
+          </div>
+        </div>
+        <div class="q">
+          <div class="qt"><span>Q4</span>いま、仕事でAIを使っていますか</div>
+          <div class="opts">
+            <label><input type="radio" name="ai" value="none"><span>使っていない</span></label>
+            <label><input type="radio" name="ai" value="some"><span>個人で少し使っている</span></label>
+            <label><input type="radio" name="ai" value="team"><span>会社として使っている</span></label>
+          </div>
+        </div>
+        <div class="center"><button class="btn orange" type="submit">結果を見る</button></div>
+        <p class="err" id="err" role="alert"></p>
+
+        <div class="result" id="result" aria-live="polite">
+          <p class="big">書類仕事の手間は、月に<span class="hours" id="hrs">—</span>減らせる見込みがあります。</p>
+          <div class="first" id="first"></div>
+          <p class="memo">この数字は目安です。STCが自社の工事で試した結果をもとに、人が確かめて直す時間を差し引いて、控えめに計算しています。実際に減る時間は、書類の形や今のやり方で変わります。</p>
+          <div class="center"><a class="btn line" href="https://lin.ee/nRrW3lW" target="_blank" rel="noopener">LINEで無料相談</a></div>
+          <a class="mail" id="mailBtn" href="mailto:contact@stc-produce.com">この結果をメールで送って相談する</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div class="cta" id="contact">
+    <svg class="spark" style="left:12%;top:30px;width:18px;height:18px"><use href="#sp"/></svg>
+    <svg class="spark" style="right:14%;bottom:36px;width:22px;height:22px"><use href="#sp"/></svg>
+    <div class="wrap">
+      <p class="catch">＼ まずはLINEで、かんたん相談・質問 ／</p>
+      <div class="row">
+        <a class="btn line" href="https://lin.ee/nRrW3lW" target="_blank" rel="noopener">LINEで無料相談</a>
+        <div class="qr"><img src="img/line-qr.png" alt="STCのLINEのQRコード"><span>スマホで<br>読み取って<br>友だち追加</span></div>
+      </div>
+      <p class="sub">初回30分の相談は無料です。資料の用意はいりません。<br>メール <a href="mailto:contact@stc-produce.com?subject=%E3%80%90AI%E5%B0%8E%E5%85%A5%E3%81%AE%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%80%91">contact@stc-produce.com</a>　電話 <a href="tel:0566788563">0566-78-8563</a></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="co"><img src="img/stc-logo.png" alt=""><b>STC</b></div>
+    <div>
+      <nav><a href="#problems">お悩み</a>｜<a href="#solution">できること</a>｜<a href="#check">かんたん診断</a>｜<a href="https://sekishin-total-connect.jp/">運営会社</a></nav>
+      <p>株式会社STC　〒448-0008 愛知県刈谷市今岡町西畑44-1<br>© STC Corporation</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NAMES={safety:'安全書類',photo:'工事写真と写真帳',fax:'FAX・紙の注文書',daily:'日報',takeoff:'見積の数量拾い',cost:'工事ごとの原価の集計',manual:'若手への手順書'};
+  var ORDER=['fax','photo','safety','daily','manual','cost','takeoff'];
+  var FIRST={
+    fax:'届く注文書の形がほぼ決まっているので、読み取りの下書きを早く試せます。',
+    photo:'写真の枚数が多いほど、仕分けの下書きの効き目が見えやすい書類です。',
+    safety:'協力会社からの集め方を変えるだけでも、催促の電話が減ります。',
+    daily:'現場から戻ってからの書き起こしを、話した内容の下書きに置き換えます。',
+    manual:'ベテランの話を録って、手順書の下書きにするところから始めます。',
+    cost:'今の集計表の形をそのまま使って、下書きを作るところから始めます。',
+    takeoff:'図面の種類によって向き不向きがあるため、最初の相談で一緒に見ます。'
+  };
+  var AI={
+    none:'AIを使ったことがなくても大丈夫です。最初の1つは、STCが横について一緒に進めます。',
+    some:'個人で使っている方がいれば、その方を中心に、会社のやり方にまとめます。',
+    team:'すでに使っている道具があれば、それを活かしたまま書類仕事に広げます。'
+  };
+  var f=document.getElementById('diagForm');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var p=f.querySelector('input[name=people]:checked');
+    var h=f.querySelector('input[name=hours]:checked');
+    var a=f.querySelector('input[name=ai]:checked');
+    var t=[].map.call(f.querySelectorAll('input[name=task]:checked'),function(x){return x.value});
+    var err=document.getElementById('err');
+    if(!p||!h||!a||!t.length){err.textContent='まだ選んでいない質問があります。';return}
+    err.textContent='';
+    var total=parseFloat(p.value)*parseFloat(h.value)*4.3;
+    var lo=Math.max(5,Math.round(total*0.3/5)*5), hi=Math.max(lo+5,Math.round(total*0.5/5)*5);
+    document.getElementById('hrs').innerHTML='約'+lo+'〜'+hi+'<small>時間</small>';
+    var first=ORDER.filter(function(k){return t.indexOf(k)>=0})[0];
+    document.getElementById('first').innerHTML='<b>最初に手をつけるなら「'+NAMES[first]+'」から。</b>'+FIRST[first]+'<br>'+AI[a.value];
+    var body='かんたん診断の結果を添えて、相談を申し込みます。\n\n'
+      +'書類仕事をしている人：'+p.parentNode.textContent.trim()+'\n'
+      +'手間がかかっている書類：'+t.map(function(k){return NAMES[k]}).join('、')+'\n'
+      +'1人あたり週の時間：'+h.parentNode.textContent.trim()+'\n'
+      +'AIの利用：'+a.parentNode.textContent.trim()+'\n'
+      +'診断の目安：月に約'+lo+'〜'+hi+'時間\n\n'
+      +'会社名：\nお名前：\nご連絡先：\n';
+    document.getElementById('mailBtn').href='mailto:contact@stc-produce.com?subject='+encodeURIComponent('【AI導入の無料相談】かんたん診断の結果')+'&body='+encodeURIComponent(body);
+    var r=document.getElementById('result'); r.classList.add('show');
+    r.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
