@@ -128,6 +128,7 @@
   .result .first{background:var(--sky);border-radius:14px;padding:16px 20px;margin:18px 0 0;font-size:15px}
   .result .first b{color:var(--navy)}
   .result .memo{font-size:12.5px;color:var(--sub);margin:12px 0 20px}
+  .result .linenote{text-align:center;font-size:12.5px;color:var(--sub);margin:12px 0 0}
   .result .mail{display:block;text-align:center;font-size:13.5px;margin-top:14px;color:var(--blue)}
 
   /* LINE相談 */
@@ -388,7 +389,8 @@
           <p class="big">書類仕事の手間は、月に<span class="hours" id="hrs">—</span>減らせる見込みがあります。</p>
           <div class="first" id="first"></div>
           <p class="memo">この数字は目安です。STCが自社の工事で試した結果をもとに、人が確かめて直す時間を差し引いて、控えめに計算しています。実際に減る時間は、書類の形や今のやり方で変わります。</p>
-          <div class="center"><a class="btn line" href="https://lin.ee/nRrW3lW" target="_blank" rel="noopener">LINEで無料相談</a></div>
+          <div class="center"><a class="btn line js-line" id="lineResult" href="https://line.me/R/oaMessage/%40081vxlll/?AI%E5%B0%8E%E5%85%A5%E3%81%AE%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%97%E3%81%BE%E3%81%99%E3%80%82">この結果をLINEで送って相談</a></div>
+          <p class="linenote">STCの公式LINEが開き、診断の結果が入った状態になります。そのまま送信すると、STCに届きます。</p>
           <a class="mail" id="mailBtn" href="mailto:contact@stc-produce.com">この結果をメールで送って相談する</a>
         </div>
       </form>
@@ -419,7 +421,7 @@
     <div class="wrap">
       <p class="catch">＼ まずはLINEで、かんたん相談・質問 ／</p>
       <div class="row">
-        <a class="btn line" href="https://lin.ee/nRrW3lW" target="_blank" rel="noopener">LINEで無料相談</a>
+        <a class="btn line js-line" href="https://line.me/R/oaMessage/%40081vxlll/?AI%E5%B0%8E%E5%85%A5%E3%81%AE%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%97%E3%81%BE%E3%81%99%E3%80%82">LINEで無料相談</a>
         <div class="qr"><img src="img/line-qr.png" alt="STCのLINEのQRコード"><span>スマホで<br>読み取って<br>友だち追加</span></div>
       </div>
       <p class="sub">初回30分の相談は無料です。資料の用意はいりません。<br><span class="ib">メール <a href="mailto:contact@stc-produce.com?subject=%E3%80%90AI%E5%B0%8E%E5%85%A5%E3%81%AE%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%80%91">contact@stc-produce.com</a></span>　<span class="ib">電話 <a href="tel:0566788563">0566-78-8563</a></span></p>
@@ -438,6 +440,15 @@
 </footer>
 
 <script>
+(function(){
+  // パソコンでは公式LINEの友だち追加ページ（QRコード）を開く。スマホではLINEのトークが直接開く。
+  var mobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  window.STC_MOBILE=mobile;
+  if(!mobile){
+    [].forEach.call(document.querySelectorAll('.js-line'),function(a){a.href='https://lin.ee/nRrW3lW';a.target='_blank';a.rel='noopener'});
+    var n=document.querySelector('.linenote'); if(n) n.textContent='パソコンでは、開いたページのQRコードをスマホで読み取ってください。スマホでこのページを開くと、診断の結果が入った状態でLINEが開きます。';
+  }
+})();
 (function(){
   var NAMES={safety:'安全書類',photo:'工事写真と写真帳',fax:'FAX・紙の注文書',daily:'日報',takeoff:'見積の数量拾い',cost:'工事ごとの原価の集計',manual:'若手への手順書'};
   var ORDER=['fax','photo','safety','daily','manual','cost','takeoff'];
@@ -477,6 +488,13 @@
       +'AIの利用：'+a.parentNode.textContent.trim()+'\n'
       +'診断の目安：月に約'+lo+'〜'+hi+'時間\n\n'
       +'会社名：\nお名前：\nご連絡先：\n';
+    if(window.STC_MOBILE) document.getElementById('lineResult').href='https://line.me/R/oaMessage/%40081vxlll/?'+encodeURIComponent('かんたん診断の結果を送ります。AI導入の無料相談をお願いします。\n\n'
+      +'書類仕事をしている人：'+p.parentNode.textContent.trim()+'\n'
+      +'手間がかかっている書類：'+t.map(function(k){return NAMES[k]}).join('、')+'\n'
+      +'1人あたり週の時間：'+h.parentNode.textContent.trim()+'\n'
+      +'AIの利用：'+a.parentNode.textContent.trim()+'\n'
+      +'診断の目安：月に約'+lo+'〜'+hi+'時間\n\n'
+      +'会社名：\nお名前：');
     document.getElementById('mailBtn').href='mailto:contact@stc-produce.com?subject='+encodeURIComponent('【AI導入の無料相談】かんたん診断の結果')+'&body='+encodeURIComponent(body);
     var r=document.getElementById('result'); r.classList.add('show');
     r.scrollIntoView({behavior:'smooth',block:'center'});
