@@ -118,6 +118,17 @@
   .plan p:last-child{margin:0;font-size:14.5px;line-height:1.75;text-align:left}
   .tax{text-align:center;font-size:12.5px;color:var(--sub);margin:18px 0 0}
   @media (max-width:880px){.plans{grid-template-columns:1fr;max-width:460px}}
+  .staff-h{text-align:center;font-size:20px;font-weight:800;color:var(--navy);margin:44px 0 20px}
+  .staff{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:980px;margin:0 auto 44px}
+  .person{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;border:2.5px solid var(--navy);border-radius:20px;padding:22px 22px 20px;background:#fff;box-shadow:4px 5px 0 rgba(29,58,92,.1)}
+  .person img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:2.5px solid var(--navy);background:var(--sky)}
+  .person img.rocky{object-fit:contain;padding:8px;background:#fff8e1}
+  .person .role{margin:0;font-size:12.5px;font-weight:800;color:var(--orange)}
+  .person h4{margin:0 0 6px;font-size:21px;font-weight:800;color:var(--navy)}
+  .person p{margin:0;font-size:14.5px;line-height:1.75}
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0}
+  .tags li{font-size:12px;font-weight:700;color:var(--navy);background:var(--sky);border-radius:999px;padding:2px 12px}
+  @media (max-width:880px){.staff{grid-template-columns:1fr;max-width:520px}.person{grid-template-columns:90px 1fr;gap:14px;padding:18px}.person img{width:90px;height:90px}}
   .item .ex{margin:14px 0 0;font-size:13.5px;color:var(--sub)}
   .stc-line{text-align:center;margin:40px auto 0;max-width:760px;font-size:15px;color:var(--ink);background:#fff;border-radius:16px;padding:18px 24px;border:2px dashed var(--line)}
 
@@ -324,9 +335,21 @@
         </div>
       </div>
 
+      <div class="item" id="sol-5">
+        <div>
+          <div class="tt"><span>03</span><h3>SNSは、投稿づくりと予約投稿をAIに</h3></div>
+          <div class="ba">
+            <div class="box now"><img width="422" height="360" decoding="async" loading="lazy" src="img/c5.webp" alt="いま：現場写真はたまるのに投稿できず、問い合わせも来ないイラスト"><b>いま</b>現場の写真はたまっていくのに投稿する時間がない。会社のSNSが何か月も止まったままで、求人を出しても応募が来ない。</div>
+            <div class="arrow">▶</div>
+            <div class="box new"><img width="394" height="360" decoding="async" loading="lazy" src="img/a5.webp" alt="これから：投稿が続き、問い合わせや応募の通知が届くイラスト"><b>これから</b>AIが現場の写真から投稿文の下書きを作り、決めた曜日に自動で投稿します。施工の様子が途切れずに届くので、仕事の問い合わせと求人への応募が増えていきます。</div>
+          </div>
+          <p class="ex">建築会社の外部広報を数多く手がけてきた松田が、御社の発信に合わせて仕組みを用意します。</p>
+        </div>
+      </div>
+
       <div class="item" id="sol-3">
         <div>
-          <div class="tt"><span>03</span><h3>FAXの注文書は、読み取りの下書きをAIに</h3></div>
+          <div class="tt"><span>04</span><h3>FAXの注文書は、読み取りの下書きをAIに</h3></div>
           <div class="ba">
             <div class="box now"><img width="460" height="290" decoding="async" loading="lazy" src="img/c3.webp" alt="いま：FAXの紙をパソコンに打ち直しているイラスト"><b>いま</b>届いた注文書を横に置き、品名・数量・納期を1行ずつパソコンに打ち込んでいる。</div>
             <div class="arrow">▶</div>
@@ -338,7 +361,7 @@
 
       <div class="item" id="sol-4">
         <div>
-          <div class="tt"><span>04</span><h3>任せられる人は、手順書と確認問題で育てる</h3></div>
+          <div class="tt"><span>05</span><h3>任せられる人は、手順書と確認問題で育てる</h3></div>
           <div class="ba">
             <div class="box now"><img width="450" height="320" decoding="async" loading="lazy" src="img/c4.webp" alt="いま：任せられる人がおらず若手が混乱しているイラスト"><b>いま</b>書類の作り方がベテランの頭の中にしかなく、若手に任せるとやり直しが増える。</div>
             <div class="arrow">▶</div>
@@ -443,7 +466,28 @@
     <div class="wrap">
       <span class="en">COMPANY</span>
       <h2 class="h2"><span class="ib">現場を知っているから、</span><span class="ib">書類のどこが重いか分かります。</span></h2>
-      <p class="co-lead">STCは建築・設備の会社に向けたAI導入支援を行っています。社内にはデジタル化のコンサルタントがおり、どの書類から始めるかの見極めからAIの使い方が社内に根づくまで一緒に進めます。導入実績は建築業界に絞って<em>30社</em>、業界を問わなければ<em>50社</em>を超えています。<br>STC自身も愛知県刈谷市で給排水衛生設備の工事を続けている会社です。自社の書類仕事でもこれまでの作業時間に対して<em>80%以上の時間削減</em>に成功しています。安全書類や工事写真が現場の時間をどれだけ奪っているのか。外から見た話ではなく自分たちの仕事として分かっています。</p>
+      <p class="co-lead">STCは建築・設備の会社に向けたAI導入支援を行っています。社内には建築業や市の行政の仕事のデジタル化を手がけてきたコンサルタントがいます。どの書類から始めるかの見極めからAIの使い方が社内に根づくまで一緒に進めます。導入実績は建築業界に絞って<em>30社</em>、業界を問わなければ<em>50社</em>を超えています。<br>STC自身も愛知県刈谷市で給排水衛生設備の工事を続けている会社です。自社の書類仕事でもこれまでの作業時間に対して<em>80%以上の時間削減</em>に成功しています。安全書類や工事写真が現場の時間をどれだけ奪っているのか。外から見た話ではなく自分たちの仕事として分かっています。</p>
+      <h3 class="staff-h">担当するコンサルタント</h3>
+      <div class="staff">
+        <div class="person">
+          <img width="296" height="320" decoding="async" loading="lazy" class="rocky" src="img/rocky.webp" alt="担当ロッキーのキャラクター（ヘルメットをかぶった岩）">
+          <div>
+            <p class="role">業務のデジタル化担当</p>
+            <h4>ロッキー</h4>
+            <p>建築業の安全書類や入札業務など、手間のかかる仕事のデジタル化を進めてきました。市の行政の仕事や第三セクターなど、紙での処理や複雑な手続きが多い業界も支援してきた実績があります。</p>
+            <ul class="tags"><li>安全書類</li><li>入札業務</li><li>行政・第三セクター</li></ul>
+          </div>
+        </div>
+        <div class="person">
+          <img width="320" height="320" decoding="async" loading="lazy" class="photo" src="img/matsuda.webp" alt="担当 松田七美の写真">
+          <div>
+            <p class="role">広報・マーケティング担当</p>
+            <h4>松田 七美</h4>
+            <p>広報とマーケティングの自動化を担当しています。建築会社の外部広報として数多くの実績があり、採用や集客につなげるSNS運用を得意としています。</p>
+            <ul class="tags"><li>外部広報</li><li>SNS運用</li><li>採用・集客</li></ul>
+          </div>
+        </div>
+      </div>
       <table class="co-table">
         <tr><th>会社名</th><td>株式会社STC（STC Corporation）</td></tr>
         <tr><th>代表者</th><td>代表取締役　新地 徳博</td></tr>
