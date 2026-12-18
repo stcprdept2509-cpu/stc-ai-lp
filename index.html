@@ -95,7 +95,7 @@
   .item .ill{background:var(--sky);border-radius:16px;padding:12px}
   .item .ill img{height:150px;width:100%;object-fit:contain}
   .item .tt{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
-  .item .tt span{font-weight:800;color:var(--orange);font-size:22px}
+  .item .tt>span{font-weight:800;color:var(--orange);font-size:22px}
   .item .tt h3{margin:0;font-size:22px;font-weight:800;line-height:1.5}
   .ba{display:grid;grid-template-columns:1fr 34px 1fr;gap:8px;align-items:stretch}
   .ba .box{border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.75}
@@ -129,6 +129,10 @@
   .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0}
   .tags li{font-size:12px;font-weight:700;color:var(--navy);background:var(--sky);border-radius:999px;padding:2px 12px}
   @media (max-width:880px){.staff{grid-template-columns:1fr;max-width:520px}.person{grid-template-columns:90px 1fr;gap:14px;padding:18px}.person img{width:90px;height:90px}}
+  .h2,h3,h4,.lead,.sub,.tax,.catch,.q .qt,.unit{text-wrap:balance}
+  p,.box{text-wrap:pretty;line-break:strict}
+  footer nav a+a::before{content:"｜";margin-right:16px;opacity:.5}
+  .w{display:inline-block;font-style:normal;text-indent:0}
   .item .ex{margin:14px 0 0;font-size:13.5px;color:var(--sub)}
   .stc-line{text-align:center;margin:40px auto 0;max-width:760px;font-size:15px;color:var(--ink);background:#fff;border-radius:16px;padding:18px 24px;border:2px dashed var(--line)}
 
@@ -221,11 +225,18 @@
     .cta .qr{display:none}
     .cta .catch{font-size:15.5px}
     footer p{text-align:left}
-    footer nav{justify-content:flex-start}
+    footer nav{justify-content:flex-start;gap:6px 20px}footer nav a+a::before{display:none}
   }
   @media (max-width:520px){
     .nav .btn.navy{display:none}
     .wrap{padding:0 18px}
+  }
+  @media (max-width:520px){
+    .person{display:block}
+    .person img{float:left;width:78px;height:78px;margin:0 14px 6px 0}
+    .person .role{padding-top:10px}
+    .person p:not(.role){clear:both;padding-top:10px}
+    .badge{font-size:12.5px}
   }
 </style>
 </head>
@@ -295,7 +306,7 @@
     <div class="wrap">
       <span class="en">PROBLEM</span>
       <h2 class="h2"><span class="ib">こんなお悩み、</span><span class="ib">ありませんか？</span></h2>
-      <p class="lead">気になるお悩みを押すと、STCと進めた時の変わり方が見られます。</p>
+      <p class="lead"><span class="ib">気になるお悩みを押すと、</span><span class="ib">STCと進めた時の変わり方が見られます。</span></p>
       <div class="cards">
         <a class="card" href="#sol-1"><span class="num">01</span><img width="460" height="340" decoding="async" loading="lazy" src="img/c1.webp" alt=""><h3>安全書類の作成に追われる</h3><span class="more">どう変わる？ ▼</span></a>
         <a class="card" href="#sol-2"><span class="num">02</span><img width="450" height="340" decoding="async" loading="lazy" src="img/c2.webp" alt=""><h3>写真の整理が夜までかかる</h3><span class="more">どう変わる？ ▼</span></a>
@@ -309,11 +320,11 @@
     <div class="wrap">
       <span class="en">SOLUTION</span>
       <h2 class="h2"><span class="ib">STCと進めると、</span><span class="ib">こう変わります。</span></h2>
-      <p class="lead">AIが作るのは下書きまで。中身を確かめて直すのは、御社の担当の方です。</p>
+      <p class="lead"><span class="ib">AIが作るのは下書きまで。</span><span class="ib">中身を確かめて直すのは、</span><span class="ib">御社の担当の方です。</span></p>
 
       <div class="item" id="sol-1">
         <div>
-          <div class="tt"><span>01</span><h3>安全書類は、協力会社からスマホで集める</h3></div>
+          <div class="tt"><span>01</span><h3><span class="ib">安全書類は、</span><span class="ib">協力会社から</span><span class="ib">スマホで集める</span></h3></div>
           <div class="ba">
             <div class="box now"><img width="460" height="340" decoding="async" loading="lazy" src="img/c1.webp" alt="いま：書類の山に追われているイラスト"><b>いま</b>協力会社に電話で催促し、届いた作業員名簿と資格証の写しを、元請ごとの様式に書き写している。</div>
             <div class="arrow">▶</div>
@@ -325,7 +336,7 @@
 
       <div class="item" id="sol-2">
         <div>
-          <div class="tt"><span>02</span><h3>工事写真は、仕分けと写真帳の下書きをAIに</h3></div>
+          <div class="tt"><span>02</span><h3><span class="ib">工事写真は、</span><span class="ib">仕分けと写真帳の</span><span class="ib">下書きをAIに</span></h3></div>
           <div class="ba">
             <div class="box now"><img width="450" height="340" decoding="async" loading="lazy" src="img/c2.webp" alt="いま：夜遅くまで写真を整理しているイラスト"><b>いま</b>現場から戻ってから、何百枚もの写真を工種や日付ごとにフォルダへ分け、写真帳に1枚ずつ貼っている。</div>
             <div class="arrow">▶</div>
@@ -337,7 +348,7 @@
 
       <div class="item" id="sol-5">
         <div>
-          <div class="tt"><span>03</span><h3>SNSは、投稿づくりと予約投稿をAIに</h3></div>
+          <div class="tt"><span>03</span><h3><span class="ib">SNSは、</span><span class="ib">投稿づくりと</span><span class="ib">予約投稿をAIに</span></h3></div>
           <div class="ba">
             <div class="box now"><img width="422" height="360" decoding="async" loading="lazy" src="img/c5.webp" alt="いま：現場写真はたまるのに投稿できず、問い合わせも来ないイラスト"><b>いま</b>現場の写真はたまっていくのに投稿する時間がない。会社のSNSが何か月も止まったままで、求人を出しても応募が来ない。</div>
             <div class="arrow">▶</div>
@@ -349,7 +360,7 @@
 
       <div class="item" id="sol-3">
         <div>
-          <div class="tt"><span>04</span><h3>FAXの注文書は、読み取りの下書きをAIに</h3></div>
+          <div class="tt"><span>04</span><h3><span class="ib">FAXの注文書は、</span><span class="ib">読み取りの</span><span class="ib">下書きをAIに</span></h3></div>
           <div class="ba">
             <div class="box now"><img width="460" height="290" decoding="async" loading="lazy" src="img/c3.webp" alt="いま：FAXの紙をパソコンに打ち直しているイラスト"><b>いま</b>届いた注文書を横に置き、品名・数量・納期を1行ずつパソコンに打ち込んでいる。</div>
             <div class="arrow">▶</div>
@@ -361,7 +372,7 @@
 
       <div class="item" id="sol-4">
         <div>
-          <div class="tt"><span>05</span><h3>任せられる人は、手順書と確認問題で育てる</h3></div>
+          <div class="tt"><span>05</span><h3><span class="ib">任せられる人は、</span><span class="ib">手順書と確認問題で</span><span class="ib">育てる</span></h3></div>
           <div class="ba">
             <div class="box now"><img width="450" height="320" decoding="async" loading="lazy" src="img/c4.webp" alt="いま：任せられる人がおらず若手が混乱しているイラスト"><b>いま</b>書類の作り方がベテランの頭の中にしかなく、若手に任せるとやり直しが増える。</div>
             <div class="arrow">▶</div>
@@ -378,10 +389,10 @@
     <div class="wrap">
       <span class="en">CHECK</span>
       <h2 class="h2"><span class="ib">どれくらい手間が</span><span class="ib">減りそうか、</span><br><span class="ib">かんたん診断</span></h2>
-      <p class="lead">4つ選ぶだけです。名前や連絡先の入力はいりません。</p>
+      <p class="lead"><span class="ib">4つ選ぶだけです。</span><span class="ib">名前や連絡先の入力はいりません。</span></p>
       <form class="panel" id="diagForm" novalidate>
         <div class="q">
-          <div class="qt"><span>Q1</span>書類仕事をしている人は、社内に何人いますか</div>
+          <div class="qt"><span>Q1</span><i class="w">書類仕事をしている人は、</i><i class="w">社内に何人いますか</i></div>
           <div class="opts">
             <label><input type="radio" name="people" value="1"><span>1人</span></label>
             <label><input type="radio" name="people" value="2.5"><span>2〜3人</span></label>
@@ -390,7 +401,7 @@
           </div>
         </div>
         <div class="q">
-          <div class="qt"><span>Q2</span>手間がかかっている書類はどれですか <small>（いくつでも）</small></div>
+          <div class="qt"><span>Q2</span><i class="w">手間がかかっている書類は</i><i class="w">どれですか</i> <small>（いくつでも）</small></div>
           <div class="opts">
             <label><input type="checkbox" name="task" value="safety"><span>安全書類</span></label>
             <label><input type="checkbox" name="task" value="photo"><span>工事写真と写真帳</span></label>
@@ -402,7 +413,7 @@
           </div>
         </div>
         <div class="q">
-          <div class="qt"><span>Q3</span>Q2の書類に、1人あたり週に何時間くらい使っていますか</div>
+          <div class="qt"><span>Q3</span><i class="w">Q2の書類に、</i><i class="w">1人あたり週に</i><i class="w">何時間くらい使っていますか</i></div>
           <div class="opts">
             <label><input type="radio" name="hours" value="3"><span>5時間まで</span></label>
             <label><input type="radio" name="hours" value="7.5"><span>5〜10時間</span></label>
@@ -437,7 +448,7 @@
     <div class="wrap">
       <span class="en">PRICE</span>
       <h2 class="h2"><span class="ib">料金</span></h2>
-      <p class="lead">まずは無料の相談で、いまの書類仕事のやり方をお聞かせください。</p>
+      <p class="lead"><span class="ib">まずは無料の相談で、</span><span class="ib">いまの書類仕事のやり方を</span><span class="ib">お聞かせください。</span></p>
       <div class="plans">
         <div class="plan">
           <h3>初回相談</h3>
@@ -458,14 +469,14 @@
           <p>STCの担当が御社に入り、実際のパソコンを触りながらその場で仕組みを直していきます。数日間でまとめて進めます。</p>
         </div>
       </div>
-      <p class="tax">表示の料金はすべて税別です。訪問の交通費は別途いただきます。</p>
+      <p class="tax"><span class="ib">表示の料金はすべて税別です。</span><span class="ib">訪問の交通費は別途いただきます。</span></p>
     </div>
   </section>
 
   <section id="company" class="company">
     <div class="wrap">
       <span class="en">COMPANY</span>
-      <h2 class="h2"><span class="ib">現場を知っているから、</span><span class="ib">書類のどこが重いか分かります。</span></h2>
+      <h2 class="h2"><span class="ib">現場を知っているから、</span><span class="ib">書類のどこが重いか</span><span class="ib">分かります。</span></h2>
       <p class="co-lead">STCは建築・設備の会社に向けたAI導入支援を行っています。社内には建築業や市の行政の仕事のデジタル化を手がけてきたコンサルタントがいます。どの書類から始めるかの見極めからAIの使い方が社内に根づくまで一緒に進めます。導入実績は建築業界に絞って<em>30社</em>、業界を問わなければ<em>50社</em>を超えています。<br>STC自身も愛知県刈谷市で給排水衛生設備の工事を続けている会社です。自社の書類仕事でもこれまでの作業時間に対して<em>80%以上の時間削減</em>に成功しています。安全書類や工事写真が現場の時間をどれだけ奪っているのか。外から見た話ではなく自分たちの仕事として分かっています。</p>
       <h3 class="staff-h">担当するコンサルタント</h3>
       <div class="staff">
@@ -474,7 +485,7 @@
           <div>
             <p class="role">業務の自動化担当</p>
             <h4>ロッキー</h4>
-            <p>建築業の安全書類や入札業務など、手間のかかる仕事の自動化を進めてきました。市の行政の仕事や第三セクターなど、紙での処理や複雑な手続きが多い業界も支援してきた実績があります。</p>
+            <p>建築業の安全書類や入札業務など、手間のかかる仕事の自動化をAIエージェントなどを活用して進めてきました。市の行政の仕事や第三セクターなど、紙での処理や複雑な手続きが多い業界も支援してきた実績があります。</p>
             <ul class="tags"><li>安全書類</li><li>入札業務</li><li>行政・第三セクター</li></ul>
           </div>
         </div>
@@ -494,16 +505,14 @@
         <tr><th>所在地</th><td>〒448-0008　愛知県刈谷市今岡町西畑44番地1</td></tr>
         <tr><th>電話・FAX</th><td>電話 <a href="tel:0566788563">0566-78-8563</a>　FAX 0566-95-4062</td></tr>
         <tr><th>メール</th><td><a href="mailto:contact@stc-produce.com">contact@stc-produce.com</a></td></tr>
-        <tr><th>建設業許可</th><td>愛知県知事 許可（般-8）第69787号（管工事業）</td></tr>
-        <tr><th>事業内容</th><td>建築・設備の会社向けAI導入支援<br>給排水衛生設備工事／工場のエアー配管・機械配管／店舗の設備・内装工事</td></tr>
+        <tr><th>建設業許可</th><td><span class="ib">愛知県知事 許可（般-8）</span><span class="ib">第69787号（管工事業）</span></td></tr>
+        <tr><th>事業内容</th><td>建築・設備の会社向けAI導入支援<br><span class="ib">給排水衛生設備工事／</span><span class="ib">工場のエアー配管・機械配管／</span><span class="ib">店舗の設備・内装工事</span></td></tr>
         <tr><th>ホームページ</th><td><a href="https://sekishin-total-connect.jp/" target="_blank" rel="noopener">https://sekishin-total-connect.jp/</a></td></tr>
       </table>
     </div>
   </section>
 
   <div class="cta" id="contact">
-    <svg class="spark" style="left:12%;top:30px;width:18px;height:18px"><use href="#sp"/></svg>
-    <svg class="spark" style="right:14%;bottom:36px;width:22px;height:22px"><use href="#sp"/></svg>
     <div class="wrap">
       <p class="catch">＼ まずはLINEで、かんたん相談・質問 ／</p>
       <div class="row">
@@ -519,8 +528,8 @@
   <div class="wrap">
     <div class="co"><img width="128" height="128" decoding="async" loading="lazy" src="img/stc-logo.webp" alt=""><b>STC</b></div>
     <div>
-      <nav><a href="#problems">お悩み</a>｜<a href="#solution">できること</a>｜<a href="#check">かんたん診断</a>｜<a href="#price">料金</a>｜<a href="#company">会社概要</a></nav>
-      <p>株式会社STC　〒448-0008 愛知県刈谷市今岡町西畑44番地1<br>建設業許可 愛知県知事 許可（般-8）第69787号（管工事業）<br>© STC Corporation</p>
+      <nav><a href="#problems">お悩み</a><a href="#solution">できること</a><a href="#check">かんたん診断</a><a href="#price">料金</a><a href="#company">会社概要</a></nav>
+      <p><span class="ib">株式会社STC</span>　<span class="ib">〒448-0008 愛知県刈谷市今岡町西畑44番地1</span><br><span class="ib">建設業許可 愛知県知事 許可（般-8）</span><span class="ib">第69787号（管工事業）</span><br>© STC Corporation</p>
     </div>
   </div>
 </footer>
