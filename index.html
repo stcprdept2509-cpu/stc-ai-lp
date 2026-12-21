@@ -107,6 +107,16 @@
   .ba .now b{color:var(--sub)}
   .ba .new b{color:var(--orange-d)}
   .ba .arrow{display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:26px;font-weight:800}
+
+  /* 進め方 */
+  .process-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;list-style:none;margin:0;padding:0}
+  .process-steps li{position:relative;display:grid;place-items:center;background:var(--sky);border:2.5px solid var(--navy);border-radius:14px;padding:14px 10px;text-align:center;font-size:14.5px;font-weight:800;line-height:1.75}
+  .process-steps li:not(:last-child)::after{content:"";position:absolute;top:50%;left:calc(100% + 15px);transform:translate(-50%,-50%);border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:9px solid var(--orange)}
+  @media (max-width:600px){
+    .process-steps{grid-template-columns:1fr}
+    .process-steps li:not(:last-child)::after{top:calc(100% + 15px);left:50%;transform:translate(-50%,-50%) rotate(90deg)}
+  }
+
   .price{background:var(--sky)}
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:980px;margin:0 auto}
   .plan{border:2.5px solid var(--navy);border-radius:20px;padding:26px 24px 22px;background:#fff;box-shadow:4px 5px 0 rgba(29,58,92,.1);text-align:center}
@@ -282,7 +292,7 @@
         <div class="eyebrow">建築・設備の会社のAI導入支援</div>
         <p class="pre">AIを覚えたい、わけじゃない。</p>
         <h1>現場の書類を、<br><em>軽く</em>したいだけ。</h1>
-        <div class="ribbon">だから、いちばん手間のかかる書類から始めます。</div>
+        <div class="ribbon">だから、現場が楽になる仕事から作ります。</div>
         <div class="badges">
           <div class="badge"><svg><use href="#laurel"/></svg><span>建築業界特化の<br>支援実績</span></div>
           <div class="badge"><svg><use href="#laurel"/></svg><span>初回1時間<br>無料相談</span></div>
@@ -382,6 +392,21 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <span class="en">PROCESS</span>
+      <h2 class="h2"><span class="ib">何から作るかは、</span><span class="ib">現場の話を聞いて決めます。</span></h2>
+      <p class="lead"><span class="ib">最初の打ち合わせで、</span><span class="ib">事務所と現場の1日の流れを伺います。</span><span class="ib">安全書類の催促なのか、</span><span class="ib">夜までかかる写真の整理なのか。</span><span class="ib">御社でいちばん時間を取られている仕事から</span><span class="ib">作り始めます。</span><span class="ib">使ってみて手間が減ったのを確かめてから、</span><span class="ib">次の仕事に進みます。</span></p>
+      <ol class="process-steps" role="list">
+        <li>話を伺う</li>
+        <li><span><span class="ib">時間を取られている</span><span class="ib">仕事から作る</span></span></li>
+        <li>現場で使ってもらう</li>
+        <li><span><span class="ib">減った時間を</span><span class="ib">一緒に確かめる</span></span></li>
+        <li>次の仕事へ</li>
+      </ol>
     </div>
   </section>
 
@@ -557,7 +582,7 @@
     takeoff:'図面の種類によって向き不向きがあるため、最初の相談で一緒に見ます。'
   };
   var AI={
-    none:'AIを使ったことがなくても大丈夫です。最初の1つは、STCが横について一緒に進めます。',
+    none:'AIを使ったことがなくても大丈夫です。社内で使えるようになるまで、STCが伴走します。',
     some:'個人で使っている方がいれば、その方を中心に、会社のやり方にまとめます。',
     team:'すでに使っている道具があれば、それを活かしたまま書類仕事に広げます。'
   };
